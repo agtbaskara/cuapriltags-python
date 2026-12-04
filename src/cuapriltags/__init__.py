@@ -4,7 +4,7 @@
         for tag in det.detect(rgb):           # (H, W, 3) uint8 RGB
             print(tag.id, tag.corners)
 
-Arguments, fields and conventions: see the README.
+Full reference and conventions: docs/API.md.
 """
 
 from __future__ import annotations

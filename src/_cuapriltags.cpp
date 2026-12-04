@@ -49,7 +49,7 @@ void check_cuapriltags(int rc, const char* what) {
 }
 
 // Owns one cuAprilTags handle plus its stream, GPU image buffer and result array.
-// Arguments are documented in the README.
+// Arguments are documented in docs/API.md.
 class Detector {
 public:
     Detector(int width, int height, int tile_size, int max_tags, py::object intrinsics, float tag_size)

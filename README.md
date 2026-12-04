@@ -52,6 +52,8 @@ tag.translation     # (3,) float32 tag centre in camera coordinates, in tag_size
 
 `orientation` and `translation` are `None` without `intrinsics`. The pose maps tag to camera (OpenCV) coordinates, with the tag frame x left, y up and z into the tag. Tags come back in no fixed order.
 
+Full reference: [docs/API.md](docs/API.md).
+
 Examples (need `opencv-python`): [detect_image.py](examples/detect_image.py), [detect_camera.py](examples/detect_camera.py).
 
 ## Development

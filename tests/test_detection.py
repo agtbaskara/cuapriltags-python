@@ -62,7 +62,7 @@ def test_corner_accuracy(det1080):
 
 @pytest.mark.parametrize("angle", [0, 90, 180, 270, 30, -30])
 def test_corner_order_convention(det1080, angle):
-    """corners = BR, BL, TL, TR of the tag itself at any rotation (see README).
+    """corners = BR, BL, TL, TR of the tag itself at any rotation (docs/API.md).
 
     corner_error() assumes that order, so a different order shows up as a large error.
     """
