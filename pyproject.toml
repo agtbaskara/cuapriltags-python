@@ -1,0 +1,54 @@
+[build-system]
+# pip builds the C++ extension with CMake through scikit-build-core. These build tools
+# (plus a CMake wheel if no CMake >= 3.18 is installed) go into pip's temporary build
+# environment. g++, make and CUDA must be installed by the user.
+requires = [
+    "scikit-build-core>=0.10",
+    "pybind11>=2.12",
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "cuapriltags-python"
+version = "0.1.0"
+description = "Unofficial Python bindings for NVIDIA cuAprilTags: CUDA-accelerated AprilTag (tag36h11) detection, no ROS required."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"  # JetPack 5 ships Python 3.8
+# Runtime: only numpy. The CUDA runtime is linked into the module, so only the NVIDIA driver is needed.
+dependencies = ["numpy"]
+
+[project.urls]
+Repository = "https://github.com/agtbaskara/cuapriltags-python"
+
+[dependency-groups]
+# Tests, demo and benchmarks (OpenCV renders test tags and reads the camera).
+dev = [
+    "opencv-python>=4.7",   # 4.7+ has cv2.aruco in the main package
+    "pupil-apriltags",
+    "pytest",
+]
+
+[tool.scikit-build]
+cmake.version = ">=3.18"
+cmake.args = ["-G", "Unix Makefiles"]   # use make, otherwise scikit-build-core downloads ninja
+wheel.packages = ["src/cuapriltags"]
+build-dir = "build/{wheel_tag}"   # reuse the build (and the NVIDIA download) between installs
+
+[tool.uv]
+# Development with uv on x86_64 only: if no system CUDA is found, take CUDA's headers
+# and static runtime from NVIDIA's pip wheels (about 3 MB, in uv's temporary build
+# environment). Needs NVIDIA driver 580 or newer. Plain `pip install` ignores this.
+extra-build-dependencies = { cuapriltags-python = [
+    "nvidia-cuda-runtime==13.* ; platform_machine == 'x86_64'",
+    "nvidia-cuda-crt==13.* ; platform_machine == 'x86_64'",
+] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not camera and not slow'"
+markers = [
+    "camera: needs a capture device showing a tag36h11 tag",
+    "slow: leak, threading and GIL tests",
+]

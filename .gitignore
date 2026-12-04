@@ -1,0 +1,10 @@
+# Python / tooling
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+
+# Build output (scikit-build-core build dir, includes NVIDIA's downloaded files)
+build/
+*.so
